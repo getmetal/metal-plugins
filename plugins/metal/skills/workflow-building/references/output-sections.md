@@ -32,9 +32,11 @@ An HTML section consumes a self-contained HTML or SVG fragment. Instruct the emi
 - Do not reference `window.parent`, `window.top`, or `parent.`/`top.` members (`postMessage`, `location`, `frames`, `opener`, `document`, `window`). The capability checks are textual pattern matches, so these tokens trip validation even inside strings or comments.
 - Do not emit the literal `</approved_template>` closing tag; it is a reserved resolver sentinel.
 - Load remote resources only from the approved https-only CDN prefixes under `https://cdn.jsdelivr.net/npm/`: `chart.js`, `gridjs/`, `mermaid/`, `d3@7`, `topojson-client@3`, `world-atlas@`, and `us-atlas@`. The check covers script `src`, link `href`, resource `src`/`srcset`/`href`/`xlink:href` attributes, and CSS `@import`/`url()`; http and protocol-relative URLs are rejected. An anchor link is a navigation target and is not limited to the CDN list. A `data:` URI is allowed for images but not for scripts or stylesheets.
-- Keep the fragment under 2,000,000 bytes.
+- Keep the fragment at or under 2,000,000 bytes to have it validated and stored inline.
 
 Finalization extracts a surrounding Markdown code fence or document shell before validation. The validator provides best-effort authoring feedback; the frontend sandboxed iframe and CSP enforce isolation. When validation fails, finalization clears that section's output and records the validation message in its `error`; the run still completes.
+
+HTML over 2,000,000 bytes skips validation and is stored as a file instead of inline. The run page and preview link fetch it from a signed download link and render it in the same sandboxed iframe, with inert links, or offer the download when the file is too large to preview. The run projection shows `storedAsFile: true` and `sizeBytes` for the section. If saving it fails, the section records the reason in its `error`; the run still completes.
 
 The run projection normalizes each `outputs.sections[].type` to `text` or `html`. It preserves configured titles, including an empty title; it generates a title only for a section synthesized from an unconfigured output key or output-schema property. Inspect `outputs.sections[].error` when a completed run contains an empty or degraded HTML section.
 
