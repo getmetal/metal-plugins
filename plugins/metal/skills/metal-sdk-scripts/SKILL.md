@@ -147,7 +147,7 @@ rows = metal.query_mcp_tool(input["connectionId"], "search_company", body={"argu
 - The path arguments are the connection ID and the tool name. Get both, and the tool's input schema, from `list_connected_mcp_tools`; its `connectionId` is the connection ID.
 - First list connections, then call `list_connected_mcp_tools` with the selected `server` name or `connectionId` to get its schemas. For a single read, call `call_connected_mcp_tool` with `server`, `tool` and `arguments` instead of starting a script.
 - Wrap the tool's arguments as `body={"arguments": {...}}`. A trailing positional argument is not sent.
-- Metal calls only tools that the server marks read-only.
+- A script can call only tools that the server marks read-only. For a tool the server does not mark read-only, do not start a script: call `call_connected_mcp_write_tool` directly with `server`, `tool` and `arguments`, after the user agrees to the call.
 - The 10-second wait applies. A slow remote tool fails here even when `call_connected_mcp_tool` could finish it.
 - The response holds the tool's `content` blocks. `isError` is present when the remote tool reported an error; report that content rather than retrying.
 

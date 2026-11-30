@@ -86,7 +86,7 @@ For related evidence, resolve company and person tag labels with `list_company_t
 
 ### Evidence in connected systems
 
-When the user asks for evidence in a system they connected to Metal, discover it with `list_connected_mcp_tools`. Call it again with the selected `server` name or `connectionId` to read each tool's `inputSchema`. Use `call_connected_mcp_tool` with `server`, `tool` and schema-matching `arguments` for one read; use the `metal-sdk-scripts` skill for a bounded join across several reads. Only tools currently reported as read-only can be called this way. Treat their returned content as evidence, and do not send deal data to another service without the user's confirmation.
+When the user asks for evidence in a system they connected to Metal, discover it with `list_connected_mcp_tools`. Call it again with the selected `server` name or `connectionId` to read each tool's `inputSchema`. Use `call_connected_mcp_tool` with `server`, `tool` and schema-matching `arguments` for one read of a tool whose `readOnly` is true; use the `metal-sdk-scripts` skill for a bounded join across several reads. For a tool the server does not mark read-only, such as a Databricks Genie ask tool, use `call_connected_mcp_write_tool` with the same `server`, `tool` and `arguments`. Before you call it, tell the user which tool you will call and with what arguments, and call it only once they agree. Treat returned content as evidence, and do not send deal data to another service without the user's confirmation.
 
 ## Reading figures from deal documents
 
