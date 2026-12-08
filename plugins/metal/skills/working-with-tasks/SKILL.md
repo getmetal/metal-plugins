@@ -69,6 +69,7 @@ Expect these behaviors of `list_tasks`:
 - Setting either one excludes tasks that have no due date. To see undated work, ask without a due filter.
 - Results come back newest-created first, not due-next. Filter by the due window, then sort the returned tasks by `dueDate` yourself when the question is about what is due next.
 - Pages carry no total count. Page through with `page` until no more tasks come back before you say you have them all. `search_tasks` does return `pagination.totalCount`.
+- `list_tasks` and `search_tasks` cut a long description and end it with a note to call `get_task`. Read the task with `get_task` before you quote or summarize its whole description.
 
 If `get_task` returns an error for an ID you hold, the task may not exist or may be private to someone else. You cannot tell which. Do not tell the user it does not exist, and never present the tasks you could read as the complete set.
 

@@ -70,6 +70,7 @@ Tell the user to create the missing records in the Metal app. Once an LP exists,
 - Filter processes by `status` or `stage` with the firm's configured labels from `get_fundraising_status_and_stages`. A label matches only processes that carry it. An uppercase internal value such as `ACTIVE` matches every label mapped to it.
 - For time in stage, set `stageChangedBefore`. Records that predate stage-change tracking never match that filter, so say so when the count matters.
 - Tags are defined per organization. Resolve a tag label with `list_fund_tags`, `list_limited_partner_tags` or `list_fundraising_process_tags` before you pass `tagIds`.
+- Search results are compact, as each search tool's description says: long notes, last touch and next steps are cut, and `custom` can leave fields out. Before you quote those fields or compare custom fields, read the record with `get_limited_partner`, `get_fund`, `get_fundraising_process` or, for a person, `get_person`.
 
 ## Updating an LP
 
