@@ -92,3 +92,43 @@ jobs:
           --target "$GITHUB_SHA"
           --title "metal v${VERSION}"
           --notes-file "$RUNNER_TEMP/metal-release-notes.md"
+
+  # The org ruleset "Required CI" requires this check. List every other job in needs.
+  ci-passed:
+    name: CI passed
+    # A skipped required check counts as passed, so this job must always run.
+    if: always()
+    needs: [check, release]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/workflows/
+          sparse-checkout-cone-mode: false
+      - name: Require every job in this workflow
+        shell: bash
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          workflow_file=${GITHUB_WORKFLOW_REF%%@refs/*}
+          workflow_file=${workflow_file#*/*/}
+          if [ ! -f "$workflow_file" ]; then
+            echo "::error::Workflow file not found: $workflow_file"
+            exit 1
+          fi
+          want=$(yq '.jobs | keys | .[] | select(. != strenv(GITHUB_JOB))' "$workflow_file" | sort)
+          have=$(jq -r 'keys[]' <<<"$NEEDS" | sort)
+          missing=$(comm -23 <(echo "$want") <(echo "$have") | paste -sd ' ' -)
+          if [ -n "$missing" ]; then
+            echo "::error::Add these jobs to $GITHUB_JOB needs: $missing"
+            exit 1
+          fi
+          # A job skipped because a job it needs failed is caught by that job's result.
+          bad=$(jq -r 'to_entries[] | select(.value.result != "success" and .value.result != "skipped") | "\(.key)=\(.value.result)"' <<<"$NEEDS" | paste -sd ' ' -)
+          if [ -n "$bad" ]; then
+            echo "::error::Failed jobs: $bad"
+            exit 1
+          fi
