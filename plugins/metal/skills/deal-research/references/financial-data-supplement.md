@@ -7,7 +7,7 @@ A financial data supplement gives more detailed financial information than the p
 - Segment- and breakdown-heavy: supplements split revenue and profit by segment, product, geography or channel, often without a single income statement. The company-level figure is still the goal. Taking one segment as the company total is the most common error with this document type.
 - Many periods: data books often show long quarterly histories with annual totals. Use the fiscal-year totals and the most recent LTM.
 - KPI-dense: supplements include operating KPIs next to the financials.
-- Spreadsheet-first: the best source is usually one or two summary tabs. Raw data tabs come last. When available, `list_document_tables` and `query_document_table` read the sheets as rows; cite the sheet name and row.
+- Spreadsheet-first: the best source is usually one or two summary tabs. Raw data tabs come last. To compute across a sheet's rows, read the workbook by the [original-file route](original-files.md); cite the sheet name and row.
 
 ## Metrics to look for
 

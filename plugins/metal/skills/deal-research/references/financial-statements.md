@@ -9,7 +9,7 @@ Audited statements are independent ground truth for historical results. Unaudite
 - Reported, not adjusted: statements rarely show an Adjusted EBITDA bridge. Report EBITDA only when the statement has a line labeled EBITDA. Do not build EBITDA from operating income and D&A unless the user asks, and label it as your derivation if you do.
 - Three statements in one document: the income statement gives revenue through net income; the balance sheet gives assets, liabilities and debt; the cash flow statement gives capex and operating cash flow. Read all three when the question needs them.
 - Periodic columns: internal packages are often monthly or quarterly with a fiscal-year total. Use the annual or LTM total.
-- Workbooks: many statements are workbooks with one tab per statement. Read the statement or summary tabs before raw general-ledger exports. When available, `list_document_tables` and `query_document_table` read the sheets as rows; cite the sheet name and row.
+- Workbooks: many statements are workbooks with one tab per statement. Read the statement or summary tabs before raw general-ledger exports. To compute across a sheet's rows, read the workbook by the [original-file route](original-files.md); cite the sheet name and row.
 
 ## Metrics to look for
 
